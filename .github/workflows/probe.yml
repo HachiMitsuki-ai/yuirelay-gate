@@ -1,0 +1,19 @@
+# 試し: Actions の中の鍵で、コメントの印が読めるかを 1 回だけ見る。読むだけ。
+name: 印が読めるかの試し
+on:
+  push:
+    branches: [probe/actions-token-marks]
+permissions:
+  contents: read
+  issues: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node probe.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
